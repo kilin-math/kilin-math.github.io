@@ -28,7 +28,9 @@ sp-s15-w3/The_limit_shape_of_the_Abelian_Sandpile_identity_%
 28Paris-Nord%29%2C_CNRS_and_LIPN.pdf) announced the value of
 its limiting relative size. A few days ago, [Robin
 Kaiser](https://arxiv.org/abs/2612.11003) proved that the
-central square has positive macroscopic size. In a new
+central square has positive macroscopic size. 
+
+In a new
 manuscript, [*The limiting central square of the sandpile
 identity*](/assets/sandpile_central_square_simplified.pdf), I proved the exactness for Sportiello's value:
 
