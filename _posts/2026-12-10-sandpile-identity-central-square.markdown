@@ -24,7 +24,7 @@ its limiting relative size. A few days ago, [Robin
 Kaiser](https://arxiv.org/abs/2612.11003) proved that the
 central square has positive macroscopic size. In a new
 manuscript, *The limiting central square of the sandpile
-identity*, I proved the exactness for Sportiello's value:
+identity*, I [proved]((/assets/sandpile_central_square_simplified.pdf)) the exactness for Sportiello's value:
 
 $ \boxed{\displaystyle
 \lim_{m\to\infty}\frac{b_m}{m}=1-d=0.4168436263\ldots,\qquad
