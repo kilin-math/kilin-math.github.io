@@ -16,7 +16,7 @@ remarkably intricate fractal pattern. Yet in the middle of
 this pattern there is a large square in which every vertex
 has exactly two grains. How large is this square?
 
-![image](/assets/pics/1000.png){: style="float: center; width: 20em"}
+![image](/assets/pics/1000.png){: style="float: center; width: 30em"}
 
 
 Let $b_m$ be the half-side of the largest such concentric
@@ -78,7 +78,7 @@ for the rejection.
 This is rather funny I would say.
 
 
-![image](/assets/pics/arxiv.png){: style="float: center; width: 20em"}
+![image](/assets/pics/arxiv.png){: style="float: center; width: 30em"}
 
 
 
