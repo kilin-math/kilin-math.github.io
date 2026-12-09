@@ -1,6 +1,10 @@
---- categories: sandpiles date: "2026-12-09 18:00:00 +0800"
-layout: post title: "The central square of the sandpile
-identity (and an arXiv rejection)" ---
+---
+categories: mathematics
+date: "2026-12-09 18:00:00 +0800"
+layout: post 
+title: "The central square of the sandpile
+identity (and an arXiv rejection)" 
+---
 
 Here is a well known problem about the Abelian sandpile.
 Take a large square of the integer lattice, with grains
