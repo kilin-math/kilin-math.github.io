@@ -1,5 +1,5 @@
 --- layout: post title: "The central square of the sandpile
-identity (and an arXiv rejection)" date: 2026-12-10 06:00:00
+identity (and an arXiv rejection)" date: 2026-12-09 10:00:00
 +0800 categories: sandpiles ---
 
 Here is a well known problem about the Abelian sandpile.
