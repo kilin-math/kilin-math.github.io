@@ -13,6 +13,9 @@ remarkably intricate fractal pattern. Yet in the middle of
 this pattern there is a large square in which every vertex
 has exactly two grains. How large is this square?
 
+![image](/assets/pics/1000.png){: style="float: center; width: 20em"}
+
+
 Let $b_m$ be the half-side of the largest such concentric
 square in the identity on a $2m\times 2m$ lattice square. In
 2015, [Andrea
@@ -23,8 +26,8 @@ sp-s15-w3/The_limit_shape_of_the_Abelian_Sandpile_identity_%
 its limiting relative size. A few days ago, [Robin
 Kaiser](https://arxiv.org/abs/2612.11003) proved that the
 central square has positive macroscopic size. In a new
-manuscript, *The limiting central square of the sandpile
-identity*, I [proved]((/assets/sandpile_central_square_simplified.pdf)) the exactness for Sportiello's value:
+manuscript, [*The limiting central square of the sandpile
+identity*](/assets/sandpile_central_square_simplified.pdf), I proved the exactness for Sportiello's value:
 
 $ \boxed{\displaystyle
 \lim_{m\to\infty}\frac{b_m}{m}=1-d=0.4168436263\ldots,\qquad
@@ -66,8 +69,7 @@ moderators. The message says that the submission "would
 benefit from additional review and revision" and that it can
 be reconsidered via appeal if published in a conventional
 journal. Even publication would not guarantee acceptance by
-arXiv. No specific mathematical error was identified in the
-message, nor did it say that the use of AI was the reason
+arXiv. It did not say that the use of AI was the reason
 for the rejection.
 
 This is rather funny I would say.
@@ -75,7 +77,6 @@ This is rather funny I would say.
 
 ![image](/assets/pics/arxiv.png){: style="float: center; width: 20em"}
 
-![image](/assets/pics/1000.png){: style="float: center; width: 20em"}
 
 
  
