@@ -26,6 +26,7 @@ description: >- # this means to ignore newlines until "baseurl:"
    tropical geometry, the history of mathematics, and China.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://kilin-math.github.io"
+google_site_verification: "iIKioixSLh5oPUFZBEL9Kw8GFCR1nEuLr_wM3JVU9cE"
 #twitter_username: jekyllrb
 #github_username:  jekyll
 
@@ -42,6 +43,12 @@ theme: minima
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: "googlefed196f9c37f54b2.html"
+    values:
+      sitemap: false
 
 # Exclude from processing.
 # The following items will not be processed, by default.
