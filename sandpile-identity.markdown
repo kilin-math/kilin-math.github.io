@@ -151,7 +151,7 @@ The colors change abruptly from site to site. A smoother quantity to predict is 
 
 This sign convention makes a toppling at <i>v</i> particularly simple. Decrease <i>q</i>(<i>v</i>) by one. The formula subtracts four from its height and adds one at each neighbor inside the box.
 
-Here is a local model for the cross. Put <i>T</i>(<i>t</i>) = |<i>t</i>|(|<i>t</i>| − 1)/2 and try
+Here is a local model for the cross. Put <i>T</i>(<i>t</i>) = &#124;<i>t</i>&#124;(&#124;<i>t</i>&#124; − 1)/2 and try
 
 <p class="sp-eq"><i>q</i>(<i>x</i>, <i>y</i>) = <i>C</i> − <i>T</i>(<i>x</i>) − <i>T</i>(<i>y</i>).</p>
 
@@ -260,7 +260,11 @@ python3 unpack.py scale-1.bin published.bin
 ./check 59049 published.bin
 ```
 
-The unpacked file stores one byte per representative. To find the height at centered coordinates (<i>x</i>, <i>y</i>), put <i>i</i> = max(|<i>x</i>|, |<i>y</i>|) and <i>j</i> = min(|<i>x</i>|, |<i>y</i>|). Read the byte at zero-based offset <i>i</i>(<i>i</i> + 1)/2 + <i>j</i>.
+The unpacked file stores one byte per representative. For centered coordinates (<i>x</i>, <i>y</i>), take the absolute values and put the larger one first.
+
+<p class="sp-eq"><i>i</i> = max(&#124;<i>x</i>&#124;, &#124;<i>y</i>&#124;), &nbsp; <i>j</i> = min(&#124;<i>x</i>&#124;, &#124;<i>y</i>&#124;).</p>
+
+Read the byte at zero-based offset <i>i</i>(<i>i</i> + 1)/2 + <i>j</i>. For example, (−3, 2) and (2, 3) both give <i>i</i> = 3 and <i>j</i> = 2, so both heights are stored at offset 8.
 
 ### Make a picture
 
