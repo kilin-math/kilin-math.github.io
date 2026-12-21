@@ -12,6 +12,9 @@ html.embedded .brand{display:block}
 html.embedded .brand .mark,html.embedded .brand h1{display:none}
 html.embedded .size{font-size:14px;border:0;padding:0}
 html.embedded .controls{padding-block:8px}
+.read{margin-left:auto;color:var(--accent);font-size:14px;text-underline-offset:3px}
+html.embedded .read{display:none}
+@media(max-width:540px){html:not(.embedded) .mark{display:none}.read{width:5.2em;line-height:1.2;text-align:center}html:not(.embedded) .brand{display:block}}
 #progress{position:absolute;inset:auto 10px 10px auto;background:var(--paper);color:var(--ink);font-size:13px;border-radius:4px;padding:4px 8px;pointer-events:none}
 #view:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 #status[hidden],#progress[hidden]{display:none}
@@ -86,6 +89,7 @@ aside{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:12px
 <script>if(window.self!==window.top)document.documentElement.classList.add('embedded');</script>
 <header>
 <div class="brand"><div class="mark" id="mark" aria-hidden="true"></div><h1>Sandpile identity</h1><div class="size">59,049 × 59,049 sites</div></div>
+<a class="read" href="../#story">Story &amp; code</a>
 <button id="save" aria-label="Save visible area as PNG" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Save<span class="compact"> view as</span> PNG</span></button>
 </header>
 <main>
@@ -268,6 +272,14 @@ function magnify(z,p){
  zoom=newZ;keep();queue();
 }
 function home(){centerX=centerY=N/2;lastPointer=null;magnify(low)}
+function visit(place){
+ if(place!=='#center' && place!=='#edge')return;
+ centerX=N/2+(place==='#edge'?12308:0);
+ centerY=N/2;
+ lastPointer=null;
+ magnify(Math.min(view.width,view.height)/21);
+}
+window.addEventListener('hashchange',()=>visit(location.hash));
 $('fit').onclick=home;
 $('plus').onclick=()=>magnify(zoom*2);
 $('minus').onclick=()=>magnify(zoom/2);
@@ -371,7 +383,7 @@ async function start(){
  if(!window.DecompressionStream)throw Error('Please use a recent version of Safari, Firefox or Chrome.');
  // Display the whole square first. Refine the image while the user explores.
  await Promise.all([243,81,27].map(unpack));
- colors();resize();ready=true;paint();
+ colors();resize();ready=true;visit(location.hash);paint();
  $('status').hidden=true;
  $('progress').textContent='Loading finer detail…';$('progress').hidden=false;
  await Promise.all([9,3].map(unpack));

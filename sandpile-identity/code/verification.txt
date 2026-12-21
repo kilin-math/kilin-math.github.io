@@ -1,0 +1,4 @@
+side=59049 counts=375419169,88185048,1035310992,1987869192 mass=8122414608
+exact potential verified, q(center)=584054068
+burned=435877575 of 435877575 orbits
+Identity verified
