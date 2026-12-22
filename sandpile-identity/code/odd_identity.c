@@ -10,7 +10,7 @@
  * one to q on the entire box adds the burning configuration. If this
  * stabilizes back to the same q, every site fired exactly once, proving
  * recurrence once the exact range 0..3 of 4q-sum is checked.
- * Since the heights are (4I - adjacency) q they are in the zero
+ * Since the heights are the wired Laplacian of -q they are in the zero
  * class. Floating point is used only to choose the starting integers.
  *
  * Related coarse-grid approach: https://eavan.blog/posts/big-identity-sandpiles.html
@@ -68,7 +68,8 @@ static U checked(double x){
 }
 static U seed(Grid b,int n,int i,int j){
     // Interpolate at half-cell coordinates, rescale quadratically.
-    // At a zero coordinate, interpolate halfway between 0 and 1.
+    // The central row and column of an odd grid are treated as copies
+    // of the adjacent line for this initial guess only.
     if(!b.m) return 0;
     int k=2*b.m+1;
     double x=((double)(i?2*i-1:0)*k/n+1)/2;
@@ -146,8 +147,17 @@ static void relax(Grid a){
 #else
 #define stabilize relax
 #endif
+#ifdef ODD_EXPERIMENTS
+#include "odd_identity_experiments.h"
+#endif
 static Grid solve(int n,Grid *coarse){
     Grid b={0}, c={0};
+#ifdef ODD_EXPERIMENTS
+    if(n==target_side && cache_input){
+        b=readlevel(n/3,coarse_b);
+        c=readlevel(n/9,coarse_a);
+    }else
+#endif
     if(n>=9) b=solve((n/3)|1,&c);
     clock_t start=clock();
     int m=n/2;
@@ -160,18 +170,27 @@ static Grid solve(int n,Grid *coarse){
     double gap=(1+d*d)/8*n*n-0.18*n-(b.m?seed(b,n,0,0):0.);
     double drift=c.m?(double)get(b,0,0)-seed(c,2*b.m+1,0,0):0;
     double slope=(drift>n/20 && gap>0)?gap/(9*drift):0;
+#ifdef ODD_EXPERIMENTS
+    Plan plan=fill_trial(a,b,c,n,gap,slope);
+#else
     for(int i=0;i<=m;i++) for(int j=0;j<=i;j++){
         U z=seed(b,n,i,j);
         double corr=slope?(z-(double)seed(c,n,i,j))*slope:gap;
         a.row[i+j][j]=checked(z+(corr>0?corr:0));
     }
+#endif
     if(coarse) *coarse=b;
     else release(b);
     release(c);
     // Empirical safety margin. An underestimate triggers a fresh burn
     // after a larger shift. No assumption on the approximation is needed.
+#ifdef ODD_EXPERIMENTS
+    U step=plan.step, added=plan.first;
+    add(a,plan.first);
+#else
     U step=n/16+3;
     add(a,step);
+#endif
     stabilize(a);
     int tries=0;
     for(;;){
@@ -181,7 +200,15 @@ static Grid solve(int n,Grid *coarse){
         // the previous q has 4q-sum <= 3. Equality of sums suffices.
         if(add(a,0)==before) break;
         if(++tries>20 || step>=UINT32_MAX/8)fail("Burn failed");
+#ifdef ODD_EXPERIMENTS
+        if(plan.kind) step=after_failure(plan,tries);
+        added+=step+1;
+        printf("retry=%d add=%u boundary_total=%u\n",tries,step,added);fflush(NULL);
+        add(a,step);
+        if(!plan.kind) step*=2;
+#else
         add(a,step);step*=2;
+#endif
         stabilize(a);
     }
     Count mass=0;
@@ -201,9 +228,17 @@ int main(int argc,char **argv){
         if(*p<'0' || *p>'9' || n>59049) fail("Invalid side");
         n=10*n+(*p-'0');
     }
+#ifdef ODD_EXPERIMENTS
+    if(n<3||n>59049||n%2==0)fail("Expected an odd side in 3..59049");
+    options(argc,argv,n);
+#else
     if(argc>3||n<3||n>59049||n%2==0)fail("usage: odd_identity odd_side_in_3_to_59049 [out.bin]");
+#endif
     Grid a=solve(n,NULL);
-    if(argc==3){
+#ifdef ODD_EXPERIMENTS
+    if(level_out)writelevel(a,level_out);
+#endif
+    if(argc>=3){
         FILE *out=fopen(argv[2],"wbx");
         if(!out)fail("Cannot create new file");
         unsigned char *row=alloc(a.m+1,1);
