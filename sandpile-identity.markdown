@@ -183,6 +183,10 @@ We also have an empirical estimate for the center, using the number <i>d</i> fro
 
 <p class="sp-eq"><i>Q</i> = (1 + <i>d</i>²)<i>n</i>²/8 − 0.18<i>n</i>.</p>
 
+**Why 0.18?** Write <i>α</i> = (1 + <i>d</i>²)/8. The continuum formula gives the leading term <i>α</i><i>n</i>² at the center. To measure the error in units of one side length, calculate (<i>α</i><i>n</i>² − <i>q</i><sub><i>n</i></sub>(0, 0))/<i>n</i> from the exact central potentials. For sides 6,561, 19,683, 59,049 and 177,147 we obtain 0.1864, 0.2690, 0.2273 and 0.2044, respectively.
+
+The solver uses 0.18 as a rough estimate of this ratio. The saved code specifies the value, but the records give no formula for choosing those particular digits. These measurements are retrospective. They do not establish that the ratio converges. For example, at 177,147 the rounded estimate exceeded the [verified center](code/verification-177147.txt) by 4,325.
+
 The code compares <i>Q</i> with <i>P</i>(0, 0). The sign of this difference matters. A large positive value suggests that much of the interior needs a lift. A lift near the boundary would cost many needless topplings because the potential vanishes just outside the square.
 
 ### 3. Choose the correction before solving
@@ -209,9 +213,16 @@ start  = max(0, P + lift)</code></pre>
 <summary>Exact adaptive prediction for the largest square</summary>
 <p>For this branch the coordinate map to a coarse grid of side <i>k</i> is ½ + max(2<i>t</i> − 1, 0)<i>k</i>/(2<i>n</i>). Interpolate both coordinates bilinearly and multiply by (<i>n</i>/<i>k</i>)². Round each scaled value to the nearest integer, breaking ties upward. Denote the two predictions from <i>n</i>/3 and <i>n</i>/9 by <i>B</i> and <i>A</i>, respectively. A missing grid contributes zero.</p>
 <p>Let <i>g</i> = <i>Q</i> − <i>B</i>(0, 0). On the preceding grid let <i>r</i> be its exact center minus the corresponding prediction there from the next coarser grid. If <i>g</i> is positive and <i>r</i> exceeds ⌊<i>n</i>/20⌋, use <i>c</i> = <i>g</i>/(9<i>r</i>). Here <i>c</i> ≈ 0.288454494091.</p>
+<p>At the center, <i>B</i> = 5,256,486,612 and <i>A</i> = 5,256,178,452. The fixed rule adds one third of their difference, or 102,720. We wanted to add only <i>Q</i> − <i>B</i> ≈ 88,890.14. Dividing by <i>B</i> − <i>A</i> = 308,160 gives the coefficient above. We use the same coefficient at every site.</p>
 <p class="sp-eq">start = ⌊<i>B</i> + max(0, <i>c</i>(<i>B</i> − <i>A</i>))⌋ + <i>s</i>.</p>
 <p>If the test for the coefficient fails, replace <i>c</i>(<i>B</i> − <i>A</i>) by <i>g</i>. The uniform batch is <i>s</i> = ⌊<i>n</i>/16⌋ + 3, which gives 11,074 at 177,147. Starting with side 3, the program uses this adaptive predictor through side 6,561 with doubling on retries. All interpolation and rounding choices affect the work. Certification uses integers throughout.</p>
 </details>
+
+**Why keep only positive corrections?** A toppling decreases the potential at the toppling site by one and leaves it unchanged elsewhere. If the starting potential is too low by 100 at just one site, the algorithm must eventually add at least 100 to the potential everywhere, counting the burning tests. The positive part keeps the prediction at least as high as <i>B</i>. It can also create extra work where <i>B</i> was already too high.
+
+**Did this change the 177,147 calculation?** No. We checked all 3,922,721,025 representatives. The minimum of <i>B</i> − <i>A</i> was 2 at the corner (88,573, 88,573), and the maximum was 309,123. Removing the maximum with zero would give exactly the same initial grid.
+
+To reproduce the check using just the two smaller potentials, evaluate <i>B</i> and <i>A</i> as above for 0 ≤ <i>j</i> ≤ <i>i</i> ≤ 88,573 and record the smallest and largest differences before multiplying by <i>c</i>. For exact integer arithmetic, map each coordinate <i>t</i> to (<i>t</i> + 1)/3 for <i>B</i> and (<i>t</i> + 4)/9 for <i>A</i>. At zero this gives the same values because the three central rows and columns coincide. The factors 9 and 81 cancel the denominators of the bilinear interpolation weights.
 
 ### 4. Topple, burn and retry if necessary
 
