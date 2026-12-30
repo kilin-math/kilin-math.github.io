@@ -4,7 +4,6 @@ title: Sandpile identity
 permalink: /sandpile-identity/
 description: Explore the Abelian sandpile identity on a 177,147 × 177,147 square, down to the number of grains at each site.
 ---
-
 This is the identity of the Abelian sandpile group on a **177,147 × 177,147** square with a wired boundary. The side length is 3<sup>11</sup>. Zoom into the pale center to find a cross just one site wide.
 
 <style>
